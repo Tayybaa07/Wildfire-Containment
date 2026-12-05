@@ -64,8 +64,8 @@ Run everything from the project root so `import wildfire` works.
 ### Run Stage 4 experiment runner & scalability benchmarks
 
 ```bash
-python run_stage4.py --quick          # fast smoke test (~30s)
-python run_stage4.py                  # full benchmark suites A, B, and C
+python experiments/run_stage4.py --quick     # fast smoke test (~30s)
+python experiments/run_stage4.py             # full benchmark suites A, B, and C
 ```
 Runs small-grid optimality gaps ($3\times 3, 3\times 4$), MCTS budget sweeps ($N \in \{50 \dots 5000\}$), and scalability runs up to $10\times 10$. Results are exported as raw and summary CSV/JSON files in `results/stage4/`.
 
