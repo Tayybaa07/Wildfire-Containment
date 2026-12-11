@@ -85,7 +85,7 @@ As **You**, click green cells to place firebreaks.
   `run_episode` plays for that seed.
 
 The pictures are in `assets/` and must stay next to `ui.py` (without them the window uses coloured
-squares). `helmet.png` is only the small window icon. The game logic is in `wildfire/session.py`,
+squares). The game logic is in `wildfire/session.py`,
 so the window itself contains no simulation code. More details: [`docs/UI_NOTES.md`](docs/UI_NOTES.md).
 
 ### Run Stage 4 experiment runner & scalability benchmarks
@@ -215,8 +215,7 @@ More detail and the modelling decisions are in [`docs/STAGE1_NOTES.md`](docs/STA
 
 ## AI assistance declaration
 
-Generative-AI tools (Claude) were used in this project for brainstorming the proposal, for 
-reviewing the code and for drafting documentation. All code was written, run and tested by the group members.
+Generative-AI tools (Claude) were used in this project for brainstorming the proposal and for reviewing code. All code was written, run and tested by the group members.
 
 ## References
 
