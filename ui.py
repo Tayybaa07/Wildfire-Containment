@@ -61,11 +61,6 @@ class App(tk.Tk):
         self.configure(bg=BG)
         self.geometry("1240x800")
         self.minsize(1120, 760)
-        try:
-            self._icon = tk.PhotoImage(file=str(ASSETS / "helmet.png"))
-            self.iconphoto(True, self._icon)
-        except tk.TclError:
-            pass
         self.session, self.playing, self.busy = None, False, False
         self.pending, self.geom, self._result, self._adv = [], None, None, None
         self._pil, self._tiles = {}, {}

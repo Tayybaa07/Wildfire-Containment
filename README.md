@@ -20,7 +20,8 @@ vegetation of the target cell and on the wind direction. Each turn the agent may
 **Goal:** maximise the number of cells saved while accounting for the cost of the
 firebreaks used.
 
-The project focuses on AI reasoning (sequential decisions under uncertainty), not graphics.
+The project focuses on AI reasoning (sequential decisions under uncertainty). A small game
+window (`ui.py`) is included to demo it: watch the AI fire chiefs, or play as the fire chief yourself.
 
 ## Methods
 
@@ -61,6 +62,32 @@ python -m pytest -q          # run the unit tests
 
 Run everything from the project root so `import wildfire` works.
 
+### Game window (UI)
+
+```bash
+python ui.py
+```
+
+A Tkinter window (Tkinter ships with Python on Windows; Pillow comes with `requirements.txt`).
+Pick a **fire chief** (NoOp, Random, Nearest, Greedy, MCTS, Exact on 3x3 and 3x4, or **You**),
+the grid size and the vegetation, then press **Apply settings, new game** and **Step** or **Play**.
+As **You**, click green cells to place firebreaks.
+
+- **Map:** each cell shows its vegetation: grass (burns fastest), shrub, or forest (slowest).
+  Burning, burnt and firebreak cells have their own pictures.
+- **Real wind** is the wind the fire really follows. **Wind the AI believes** is what the AI plans
+  with. Set them differently to see the effect of a wrong model (Stage 5a).
+- **More settings...** has the map seed, the believed spread scale, firebreak cost, firebreaks per
+  turn and the MCTS rollouts.
+- **Compare agents** (right panel) runs every AI on the same fires, with and without the wrong
+  belief, and shows the paired change in return.
+- The same fire seed always gives the same fire, and a game plays exactly the episode that
+  `run_episode` plays for that seed.
+
+The pictures are in `assets/` and must stay next to `ui.py` (without them the window uses coloured
+squares). The game logic is in `wildfire/session.py`,
+so the window itself contains no simulation code. More details: [`docs/UI_NOTES.md`](docs/UI_NOTES.md).
+
 ### Run Stage 4 experiment runner & scalability benchmarks
 
 ```bash
@@ -75,6 +102,16 @@ Runs small-grid optimality gaps ($3\times 3, 3\times 4$), MCTS budget sweeps ($N
 python run_stage2.py
 ```
 Validates theoretical $V^*(s_0)$ against 1,500 Monte Carlo rollouts, runs grid scaling ($3\times 3$, $3\times 4$, $4\times 4$), and exports Stage 3 handover reference tables to `results/`.
+
+### Run Stage 5a robustness experiments
+
+```bash
+python experiments/robustness.py --quick     # tiny smoke test (a few seconds)
+python experiments/robustness.py             # full run (about 40s)
+```
+Each agent plans with a *believed* environment (a wrong wind direction, wrong spread probabilities, or a
+wind that shifts mid-episode) while the fire follows the *true* one. CSV results are written to
+`results/stage5a/`; the design and findings are in [`docs/STAGE5A_NOTES.md`](docs/STAGE5A_NOTES.md).
 
 ### Compare the baselines
 
@@ -120,14 +157,22 @@ wildfire/
   exact_solver.py exact solver (Backward DP & Value Iteration), ExactAgent
   mcts.py         Monte Carlo Tree Search (UCT) agent
   experiments.py  experiment runner, timing, gap tracking, structured CSV/JSON
+  robustness.py   wrong-model and wind-shift experiments (Stage 5a library)
+  session.py      game logic behind the window (no window code)
   simulate.py     episode runner, evaluation, confidence intervals
   visualize.py    console rendering of the grid
+experiments/
+  run_stage4.py   master experiment runner & scalability benchmark suites
+  robustness.py   Stage 5a robustness experiments (script)
+  failure_case.py failure-case analysis (Stage 5b)
+  stats_and_plots.py statistics and plots (Stage 6a)
 demo.py           baseline comparison script
 run_stage2.py     exact solver validation & scaling benchmarks
-run_stage4.py     master experiment runner & scalability benchmark suites
-tests/            pytest unit tests (env, agents, exact_solver, mcts, experiments)
-docs/             design notes (STAGE1_NOTES, STAGE2_NOTES, STAGE4_NOTES)
-results/          reference tables and stage4 benchmark data
+ui.py             game window (Tkinter): play or watch the fire chiefs
+assets/           tile pictures for the window
+tests/            pytest unit tests (env, agents, exact_solver, mcts, experiments, robustness, session)
+docs/             design notes (STAGE1, STAGE2, STAGE4, STAGE5A, UI_NOTES)
+results/          reference tables and benchmark data
 ```
 
 ## Interface (for solver and agent code)
@@ -170,8 +215,7 @@ More detail and the modelling decisions are in [`docs/STAGE1_NOTES.md`](docs/STA
 
 ## AI assistance declaration
 
-Generative-AI tools were used for brainstorming the proposal. All code is written, tested and understood by the group members.
-It has been once reviewed by AI_Tool too. 
+Generative-AI tools (Claude) were used in this project for brainstorming the proposal and for reviewing code. All code was written, run and tested by the group members.
 
 ## References
 
