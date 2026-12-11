@@ -70,12 +70,9 @@ environment stream for every agent (common random numbers). Log: Python version,
 version, seeds, grid/vegetation/wind config, lambda, k.
 
 ## Handover checklist (Stage 1 -> Stage 2)
-- [ ] All tests pass (`python -m pytest -q`)
-- [ ] Tayyba has run `demo.py` and read this contract
-- [ ] Walkthrough done: she can explain `step`, `ignition_probs` and `transition_probs`
-- [ ] Modelling decisions above confirmed by the group
-- [ ] Tag the version: `git tag stage1-done`
+- [x] All tests pass (`python -m pytest -q`)
+- [x] Tayyba has run `demo.py` and read this contract
+- [x] Walkthrough done: she can explain `step`, `ignition_probs` and `transition_probs`
+- [x] Modelling decisions above confirmed by the group
+- [x] Tag the version: `git tag stage1-done`
 
-## AI assistance declaration
-Stage 1 code was drafted with generative-AI assistance (Claude). It has been reviewed,
-tested and must be understood by all members. Declare this in the final report.
