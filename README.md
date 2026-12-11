@@ -86,7 +86,7 @@ As **You**, click green cells to place firebreaks.
 
 The pictures are in `assets/` and must stay next to `ui.py` (without them the window uses coloured
 squares). The game logic is in `wildfire/session.py`,
-so the window itself contains no simulation code. More details: [`docs/UI_NOTES.md`](docs/UI_NOTES.md).
+so the window itself contains no simulation code.
 
 ### Run Stage 4 experiment runner & scalability benchmarks
 
@@ -111,7 +111,7 @@ python experiments/robustness.py             # full run (about 40s)
 ```
 Each agent plans with a *believed* environment (a wrong wind direction, wrong spread probabilities, or a
 wind that shifts mid-episode) while the fire follows the *true* one. CSV results are written to
-`results/stage5a/`; the design and findings are in [`docs/STAGE5A_NOTES.md`](docs/STAGE5A_NOTES.md).
+`results/stage5a/`.
 
 ### Compare the baselines
 
@@ -171,8 +171,6 @@ run_stage2.py     exact solver validation & scaling benchmarks
 ui.py             game window (Tkinter): play or watch the fire chiefs
 assets/           tile pictures for the window
 tests/            pytest unit tests (env, agents, exact_solver, mcts, experiments, robustness, session)
-docs/             design notes (STAGE1, STAGE2, STAGE4, STAGE5A, UI_NOTES)
-results/          reference tables and benchmark data
 ```
 
 ## Interface (for solver and agent code)
@@ -183,8 +181,6 @@ results/          reference tables and benchmark data
 - **`env.transition_probs(state, action)`** → exact list of `(prob, next_state, reward)`
   (used by value iteration)
 - **`agent.select_action(state, env, rng)`** → a legal action (same signature for every agent)
-
-More detail and the modelling decisions are in [`docs/STAGE1_NOTES.md`](docs/STAGE1_NOTES.md).
 
 ## Reproducibility
 
